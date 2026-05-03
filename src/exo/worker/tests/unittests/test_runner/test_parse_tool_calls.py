@@ -45,6 +45,22 @@ class TestParseToolCalls:
         assert len(results) == 1
         assert isinstance(results[0], ToolCallResponse)
 
+
+    def test_tool_call_markers_with_extra_text_in_same_token(self):
+        """Parser should detect markers even when token has extra text around them."""
+
+        texts = ["preface <tool_call>", "payload", "</tool_call> trailing"]
+        results = list(
+            parse_tool_calls(
+                _make_responses(texts),
+                _dummy_parser,
+                tools=None,
+            )
+        )
+
+        assert len(results) == 1
+        assert isinstance(results[0], ToolCallResponse)
+
     def test_no_tool_call_passes_through(self):
         """Responses without tool calls should pass through unchanged."""
         texts = ["Hello", " world"]

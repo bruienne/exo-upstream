@@ -427,7 +427,7 @@ def parse_tool_calls(
             yield None
             continue
 
-        if not in_tool_call and response.text.startswith(tool_parser.start_parsing):
+        if not in_tool_call and tool_parser.start_parsing in response.text:
             in_tool_call = True
 
         if (
@@ -448,7 +448,7 @@ def parse_tool_calls(
             continue
 
         tool_call_text_parts.append(response.text)
-        if response.text.endswith(tool_parser.end_parsing):
+        if tool_parser.end_parsing in response.text:
             # parse the actual tool calls from the tool call text
             combined = "".join(tool_call_text_parts)
             parsed = tool_parser.parse(combined.strip(), tools=tools)
